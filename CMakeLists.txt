@@ -25,3 +25,5 @@ endif()
 add_compile_options(-Wall -Wextra -Wno-unused-parameter)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
+set(MICROISA_GENERATED_INCLUDE_DIR ${CMAKE_BINARY_DIR}/td CACHE INTERNAL "")
+add_subdirectory(td)
