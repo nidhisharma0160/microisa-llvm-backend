@@ -2,6 +2,10 @@ add_library(MicroISACodeGen STATIC
   MIR/GenericOpcode.cpp
   MIR/InstrProperties.cpp
   Target/TargetInfo.cpp
+  Analysis/DominatorTree.cpp
+  Analysis/Liveness.cpp
+  CodeGen/MachineVerifier.cpp
+  Support/MIRPrinter.cpp
 )
 
 add_dependencies(MicroISACodeGen MicroISATableGen)
