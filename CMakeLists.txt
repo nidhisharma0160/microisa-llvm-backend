@@ -25,8 +25,11 @@ endif()
 add_compile_options(-Wall -Wextra -Wno-unused-parameter)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
-set(MICROISA_GENERATED_INCLUDE_DIR ${CMAKE_BINARY_DIR}/td CACHE INTERNAL "")
+set(MICROISA_TABLEGEN_OUTPUT_DIR ${CMAKE_BINARY_DIR}/generated)
 
 add_subdirectory(td)
 add_subdirectory(lib)
 add_subdirectory(tools)
+
+enable_testing()
+add_subdirectory(test)
