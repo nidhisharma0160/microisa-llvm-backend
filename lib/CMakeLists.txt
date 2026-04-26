@@ -6,6 +6,9 @@ add_library(MicroISACodeGen STATIC
   Analysis/Liveness.cpp
   CodeGen/MachineVerifier.cpp
   Support/MIRPrinter.cpp
+  CodeGen/CallLowering.cpp
+  CodeGen/IRTranslator.cpp
+  CodeGen/Legalizer.cpp
 )
 
 add_dependencies(MicroISACodeGen MicroISATableGen)
