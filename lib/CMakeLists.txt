@@ -8,7 +8,9 @@ add_library(MicroISACodeGen STATIC
   Support/MIRPrinter.cpp
   CodeGen/CallLowering.cpp
   CodeGen/IRTranslator.cpp
+  CodeGen/InstructionSelector.cpp
   CodeGen/Legalizer.cpp
+  CodeGen/SSADestruction.cpp
 )
 
 add_dependencies(MicroISACodeGen MicroISATableGen)

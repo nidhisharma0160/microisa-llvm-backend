@@ -78,6 +78,7 @@ public:
   void setImm(int64_t V) { assert(isImm()); Imm = V; }
 
   MBasicBlock *mbb() const { assert(isMBB()); return MBB; }
+  void setMBB(MBasicBlock *B) { assert(isMBB()); MBB = B; }
   int frameIndex() const { assert(isFrameIndex()); return FrameIndex; }
   const std::string &symbol() const { assert(isSymbol()); return Sym; }
 };

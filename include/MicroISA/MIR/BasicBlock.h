@@ -61,6 +61,16 @@ public:
     S->Preds.push_back(this);
   }
 
+  /// Redirect the edge this->Old to this->New, updating both predecessor lists.
+  void replaceSuccessor(MBasicBlock *Old, MBasicBlock *New) {
+    for (MBasicBlock *&S : Succs)
+      if (S == Old)
+        S = New;
+    auto &OP = Old->Preds;
+    OP.erase(std::remove(OP.begin(), OP.end(), this), OP.end());
+    New->Preds.push_back(this);
+  }
+
   /// First terminator in the block, or end() if the block falls through.
   iterator firstTerminator(bool (*IsTerminator)(const MInstr &)) {
     return std::find_if(begin(), end(),
