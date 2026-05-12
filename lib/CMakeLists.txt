@@ -10,6 +10,7 @@ add_library(MicroISACodeGen STATIC
   CodeGen/IRTranslator.cpp
   CodeGen/InstructionSelector.cpp
   CodeGen/Legalizer.cpp
+  CodeGen/RegisterAllocator.cpp
   CodeGen/SSADestruction.cpp
 )
 
