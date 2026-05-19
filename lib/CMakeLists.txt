@@ -7,9 +7,11 @@ add_library(MicroISACodeGen STATIC
   CodeGen/MachineVerifier.cpp
   Support/MIRPrinter.cpp
   CodeGen/CallLowering.cpp
+  CodeGen/Cleanup.cpp
   CodeGen/IRTranslator.cpp
   CodeGen/InstructionSelector.cpp
   CodeGen/Legalizer.cpp
+  CodeGen/ListScheduler.cpp
   CodeGen/RegisterAllocator.cpp
   CodeGen/SSADestruction.cpp
 )
