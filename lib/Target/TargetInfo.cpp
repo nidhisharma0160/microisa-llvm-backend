@@ -80,6 +80,14 @@ const std::vector<unsigned> &returnValueGPRs() {
 }
 
 std::string registerName(unsigned PhysReg) {
+  if (PhysReg == abi::Zero)
+    return "zero";
+  if (PhysReg == abi::StackPointer)
+    return "sp";
+  if (PhysReg == abi::FramePointer)
+    return "fp";
+  if (PhysReg == abi::ReturnAddress)
+    return "lr";
   const auto &Table = gprTable();
   for (unsigned I = 0; I < NumGPRs; ++I)
     if (Table[I] == PhysReg)

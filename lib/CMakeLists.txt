@@ -4,16 +4,17 @@ add_library(MicroISACodeGen STATIC
   Target/TargetInfo.cpp
   Analysis/DominatorTree.cpp
   Analysis/Liveness.cpp
-  CodeGen/MachineVerifier.cpp
-  Support/MIRPrinter.cpp
+  CodeGen/AsmPrinter.cpp
   CodeGen/CallLowering.cpp
   CodeGen/Cleanup.cpp
   CodeGen/IRTranslator.cpp
   CodeGen/InstructionSelector.cpp
   CodeGen/Legalizer.cpp
   CodeGen/ListScheduler.cpp
+  CodeGen/MachineVerifier.cpp
   CodeGen/RegisterAllocator.cpp
   CodeGen/SSADestruction.cpp
+  Support/MIRPrinter.cpp
 )
 
 add_dependencies(MicroISACodeGen MicroISATableGen)
