@@ -1,0 +1,73 @@
+; Register pressure exceeds the 28 allocatable GPRs, forcing spills.
+; CHECK-LABEL: pressure:
+; CHECK: sw r{{[0-9]+}}, {{[0-9]+}}(sp)
+define i32 @pressure(i32 %a) {
+  %v0 = add i32 %a, 1
+  %v1 = add i32 %a, 2
+  %v2 = add i32 %a, 3
+  %v3 = add i32 %a, 4
+  %v4 = add i32 %a, 5
+  %v5 = add i32 %a, 6
+  %v6 = add i32 %a, 7
+  %v7 = add i32 %a, 8
+  %v8 = add i32 %a, 9
+  %v9 = add i32 %a, 10
+  %v10 = add i32 %a, 11
+  %v11 = add i32 %a, 12
+  %v12 = add i32 %a, 13
+  %v13 = add i32 %a, 14
+  %v14 = add i32 %a, 15
+  %v15 = add i32 %a, 16
+  %v16 = add i32 %a, 17
+  %v17 = add i32 %a, 18
+  %v18 = add i32 %a, 19
+  %v19 = add i32 %a, 20
+  %v20 = add i32 %a, 21
+  %v21 = add i32 %a, 22
+  %v22 = add i32 %a, 23
+  %v23 = add i32 %a, 24
+  %v24 = add i32 %a, 25
+  %v25 = add i32 %a, 26
+  %v26 = add i32 %a, 27
+  %v27 = add i32 %a, 28
+  %v28 = add i32 %a, 29
+  %v29 = add i32 %a, 30
+  %v30 = add i32 %a, 31
+  %v31 = add i32 %a, 32
+  %v32 = add i32 %a, 33
+  %v33 = add i32 %a, 34
+  %s0 = add i32 %v0, %v1
+  %s1 = add i32 %s0, %v2
+  %s2 = add i32 %s1, %v3
+  %s3 = add i32 %s2, %v4
+  %s4 = add i32 %s3, %v5
+  %s5 = add i32 %s4, %v6
+  %s6 = add i32 %s5, %v7
+  %s7 = add i32 %s6, %v8
+  %s8 = add i32 %s7, %v9
+  %s9 = add i32 %s8, %v10
+  %s10 = add i32 %s9, %v11
+  %s11 = add i32 %s10, %v12
+  %s12 = add i32 %s11, %v13
+  %s13 = add i32 %s12, %v14
+  %s14 = add i32 %s13, %v15
+  %s15 = add i32 %s14, %v16
+  %s16 = add i32 %s15, %v17
+  %s17 = add i32 %s16, %v18
+  %s18 = add i32 %s17, %v19
+  %s19 = add i32 %s18, %v20
+  %s20 = add i32 %s19, %v21
+  %s21 = add i32 %s20, %v22
+  %s22 = add i32 %s21, %v23
+  %s23 = add i32 %s22, %v24
+  %s24 = add i32 %s23, %v25
+  %s25 = add i32 %s24, %v26
+  %s26 = add i32 %s25, %v27
+  %s27 = add i32 %s26, %v28
+  %s28 = add i32 %s27, %v29
+  %s29 = add i32 %s28, %v30
+  %s30 = add i32 %s29, %v31
+  %s31 = add i32 %s30, %v32
+  %s32 = add i32 %s31, %v33
+  ret i32 %s32
+}
