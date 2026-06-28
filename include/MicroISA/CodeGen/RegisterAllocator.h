@@ -11,11 +11,13 @@ namespace microisa {
 /// the stack and allocation is retried.
 class RegisterAllocator : public Pass {
   unsigned Spilled = 0;
+  bool Coalesce = true;
 
 public:
   const char *name() const override { return "register-allocation"; }
   bool run(MFunction &F) override;
 
+  void setCoalescing(bool V) { Coalesce = V; }
   unsigned spilledCount() const { return Spilled; }
 };
 

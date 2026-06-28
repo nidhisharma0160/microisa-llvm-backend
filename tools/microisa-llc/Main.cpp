@@ -34,6 +34,12 @@ static llvm::cl::opt<bool> DoVerify("verify",
 static llvm::cl::opt<bool>
     PrintAfterAll("print-mir",
                   llvm::cl::desc("dump machine IR after each pass"));
+static llvm::cl::opt<bool>
+    NoCleanup("disable-cleanup",
+              llvm::cl::desc("skip peephole and dead-code elimination"));
+static llvm::cl::opt<bool>
+    NoCoalesce("disable-coalescing",
+               llvm::cl::desc("skip register coalescing"));
 
 namespace {
 
@@ -71,8 +77,10 @@ int lowerFunction(const llvm::Function &F, std::ostream &Out) {
   PreRA.add(std::move(Legalize));
   PreRA.add(std::make_unique<RegBankSelect>());
   PreRA.add(std::move(Selector));
-  PreRA.add(std::make_unique<PeepholeOptimizer>());
-  PreRA.add(std::make_unique<DeadCodeElimination>());
+  if (!NoCleanup) {
+    PreRA.add(std::make_unique<PeepholeOptimizer>());
+    PreRA.add(std::make_unique<DeadCodeElimination>());
+  }
   PreRA.add(std::make_unique<SplitCriticalEdges>());
   PreRA.run(MF);
   if (LegPtr->failed()) {
@@ -91,7 +99,9 @@ int lowerFunction(const llvm::Function &F, std::ostream &Out) {
 
   PassManager PostRA;
   PostRA.AfterEachPass = Dump;
-  PostRA.add(std::make_unique<RegisterAllocator>());
+  auto RA = std::make_unique<RegisterAllocator>();
+  RA->setCoalescing(!NoCoalesce);
+  PostRA.add(std::move(RA));
   PostRA.add(std::make_unique<PhiElimination>());
   PostRA.add(std::make_unique<ListScheduler>());
   PostRA.run(MF);

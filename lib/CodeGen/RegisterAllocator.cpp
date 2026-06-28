@@ -22,6 +22,7 @@ using RegSet = std::unordered_set<Register>;
 
 class Allocator {
   MFunction &MF;
+  bool Coalesce;
   std::unordered_map<Register, RegSet> Interfere;
   std::unordered_map<Register, std::unordered_set<unsigned>> Forbidden;
   std::unordered_map<Register, unsigned> Color;
@@ -74,7 +75,8 @@ class Allocator {
   void buildInterference() {
     Liveness LV;
     LV.compute(MF);
-    computeCopyHints();
+    if (Coalesce)
+      computeCopyHints();
 
     for (MBasicBlock &B : MF.blocks())
       for (MInstr &I : B) {
@@ -248,7 +250,7 @@ class Allocator {
   }
 
 public:
-  explicit Allocator(MFunction &MF) : MF(MF) {}
+  Allocator(MFunction &MF, bool Coalesce) : MF(MF), Coalesce(Coalesce) {}
 
   unsigned run() {
     SpillTemp.clear();
@@ -283,7 +285,7 @@ public:
 } // namespace
 
 bool RegisterAllocator::run(MFunction &F) {
-  Spilled = Allocator(F).run();
+  Spilled = Allocator(F, Coalesce).run();
   return true;
 }
 
